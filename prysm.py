@@ -569,7 +569,7 @@ class App(BaseWin):
                     i = ydl.extract_info(u, download=False)
                 if i:
                     t=i.get("title",""); d=fmt_duration(i.get("duration",0))
-                    c=i.get("channel",i.get("uploader","")); th=i.get("thumbnail","")
+                    c=i.get("channel",i.get("uploader","")); th=i.get("thumbnail") or (i.get("thumbnails") or [{}])[0].get("url","")
                     v=fmt_number(i.get("view_count",0))
                     ft="MP3" if "MP3" in self.fmt_v.get() else "MP4"
                     q=self.qual_v.get()
@@ -617,7 +617,7 @@ class App(BaseWin):
         ld.pack(pady=40)
         def s():
             try:
-                ydl = YoutubeDL({"quiet":True,"no_warnings":True,"ignoreerrors":True})
+                ydl = YoutubeDL({"quiet":True,"no_warnings":True,"extract_flat":True,"ignoreerrors":True})
                 r = ydl.extract_info(f"ytsearch10:{q}", download=False)
                 e = r.get("entries",[])
                 self.after(0, lambda: self._show_results(e, ld))
@@ -643,7 +643,7 @@ class App(BaseWin):
         def oe(_): c.configure(fg_color=DS.CARD_HOVER)
         def ol(_): c.configure(fg_color=DS.CARD)
         c.bind("<Enter>", oe); c.bind("<Leave>", ol)
-        th = e.get("thumbnail",""); ti = e.get("title",""); du = fmt_duration(e.get("duration",0))
+        th = e.get("thumbnail") or (e.get("thumbnails") or [{}])[0].get("url",""); ti = e.get("title",""); du = fmt_duration(e.get("duration",0))
         ch = e.get("channel",e.get("uploader","")); vi = fmt_number(e.get("view_count",0))
         url = f"https://youtube.com/watch?v={e['id']}"
         ti_ = ctk.CTkLabel(c, text="\u25b6", font=(DS.FONT[0], 20), width=60)
