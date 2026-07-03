@@ -617,11 +617,12 @@ class App(BaseWin):
         ld.pack(pady=40)
         def s():
             try:
-                with YoutubeDL({"quiet":True,"no_warnings":True,"extract_flat":False,"ignoreerrors":True}) as ydl:
-                    r = ydl.extract_info(f"ytsearch10:{q}", download=False)
+                ydl = YoutubeDL({"quiet":True,"no_warnings":True,"ignoreerrors":True})
+                r = ydl.extract_info(f"ytsearch10:{q}", download=False)
                 e = r.get("entries",[])
                 self.after(0, lambda: self._show_results(e, ld))
             except Exception as ex:
+                self._on_log(f"Erro na busca: {ex}")
                 self.after(0, lambda: ld.configure(text=f"\u274c {ex}"))
         threading.Thread(target=s, daemon=True).start()
 
