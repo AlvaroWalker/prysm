@@ -27,6 +27,7 @@ Thumbs.db
 # Project-specific
 settings.json
 history.json
+Prysm.exe
 
 # PyInstaller
 *.exe
